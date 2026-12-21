@@ -21,6 +21,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #111111;outline-offset:2p
 .sq{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;color:#111111}
 .link-btn{min-height:44px;padding:0;background:none;border:0;font:inherit;color:#1A4D8F;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .arrow-btn{min-width:44px;min-height:44px;background:none;border:0;font:inherit;font-size:18px;color:#1A4D8F;cursor:pointer}
+#cube-wrap{position:fixed;z-index:5;pointer-events:none;--s:18px;right:14px;bottom:14px;width:calc(var(--s)*3.6);height:calc(var(--s)*3.6)}
+.cube-scene{position:absolute;inset:0;perspective:600px}
+.cube{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.cubie{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform-style:preserve-3d}
+.cf{position:absolute;inset:0;background:#141414;backface-visibility:hidden}
+.cf i{position:absolute;inset:7%;border-radius:14%}
+.cube-moves{display:none}
+@media (min-width:1120px){
+#cube-wrap{--s:34px;width:180px;height:auto;bottom:auto;top:50%;right:calc((100vw - 720px)/4 - 90px);transform:translateY(-50%)}
+.cube-scene{position:relative;inset:auto;height:180px}
+.cube-moves{display:block;margin-top:14px;font-size:13px;line-height:1.7;letter-spacing:.02em;color:#9A9A9A;text-align:center;font-family:'Source Serif 4',Georgia,serif}
+.cube-moves b{font-weight:600;color:#1A1A1A}
+.cube-moves span.done{color:#4A4A4A}
+}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
@@ -44,7 +58,7 @@ html{scroll-behavior:smooth}
 <div style="flex: 999 1 340px; min-width: 0">
 <p style="margin: 0 0 20px; font-size: 22px; line-height: 1.5">Forever curious, always learning, and passionate about complex problem solving.</p>
 <p style="margin: 0 0 16px">I'm a senior economics major at Texas State, in the McCoy College of Business and the Honors College, graduating in May 2027. I founded the <a href="https://quantfinancecollective.org">Quant Finance Collective</a>, a student group that builds and tests trading strategies.</p>
-<p style="margin: 0">In high school I played trumpet in the wind ensemble and jazz band and wrestled varsity. These days I run Chess Cats, the Texas State chess club, and play a lot of poker.</p>
+<p style="margin: 0">In high school I played trumpet in the wind ensemble and jazz band and wrestled varsity. These days I run Chess Cats, the Texas State chess club, play a lot of poker, and recently got into speedcubing. The cube in the margin solves itself as you scroll.</p>
 </div>
 <figure style="flex: 1 1 260px; max-width: 280px; margin: 0">
 <div id="board" role="img" aria-label="" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border: 1px solid #111111"></div>
@@ -101,112 +115,4 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-direction: column">
 <div style="display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid #E5E5E5">
 <span aria-hidden="true" style="width: 18px; flex-shrink: 0; color: #A3302A">♥</span>
-<div style="min-width: 0"><p style="margin: 0"><strong style="font-weight: 600">How does an investment motive affect sports card buying? Evidence from a Texas card show</strong>. With Anubhav Dhungana, ECO 4313, December 2026. We surveyed buyers and dealers at a Texas Hill Country card show and asked whether people who see cards as investments spend more of their budget on sports cards. The raw link is 6.6 points per step of investment motive, but it falls to 0.9 once sports and gaming fandom are held constant. Fandom, not the investment pitch, sorts buyers.</p><p style="margin: 6px 0 0; font-size: 16px; color: #4A4A4A">N = 35, OLS with HC3 standard errors</p></div>
-</div>
-<div style="display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid #E5E5E5">
-<span aria-hidden="true" style="width: 18px; flex-shrink: 0">♠</span>
-<div style="min-width: 0"><p style="margin: 0"><strong style="font-weight: 600">HALO market maker</strong>. An Avellaneda–Stoikov quoting engine with an EWMA regime classifier, moved to Kraken SOL/USD after adverse selection on OCEAN/USD.</p><p style="margin: 4px 0 0; font-size: 16px; color: #4A4A4A">Backtest on 11.3 days of SOL/USD ticks: 2.4 Sharpe, +$224, 0.70% max drawdown · <a href="https://quantfinancecollective.org/papers/Halo_Paper__2_.pdf">Paper</a> · <a href="https://github.com/ColinWhetstone/halo-market-maker">Code</a></p></div>
-</div>
-<div style="display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid #E5E5E5">
-<span aria-hidden="true" style="width: 18px; flex-shrink: 0">♠</span>
-<div style="min-width: 0"><p style="margin: 0"><strong style="font-weight: 600">BTC/ETH statistical arbitrage</strong>. Engle–Granger cointegration, with the spread modeled as an Ornstein–Uhlenbeck process.</p><p style="margin: 4px 0 0; font-size: 16px; color: #4A4A4A">1.48 Sharpe, about 22% return, p = 0.062 · <a href="https://quantfinancecollective.org/papers/Stat_Arb_Paper.pdf">Paper</a></p></div>
-</div>
-<div style="display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid #E5E5E5">
-<span aria-hidden="true" style="width: 18px; flex-shrink: 0">♠</span>
-<div style="min-width: 0"><p style="margin: 0"><strong style="font-weight: 600">Reddit sentiment signal</strong>. An NLP pipeline that scores Reddit posts and turns them into positions.</p><p style="margin: 4px 0 0; font-size: 16px; color: #4A4A4A">1.48 Sharpe, +39 points over buy-and-hold on ALGO/USD, 446 posts, 88 days · <a href="https://quantfinancecollective.org/papers/Sentiment_Paper.pdf">Paper</a></p></div>
-</div>
-<div style="display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid #E5E5E5">
-<span aria-hidden="true" style="width: 18px; flex-shrink: 0">♠</span>
-<div style="min-width: 0"><p style="margin: 0"><strong style="font-weight: 600">Implied volatility surface</strong>. SVI-parametrized surfaces fit to Deribit option quotes across strikes and expiries.</p></div>
-</div>
-<div style="display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid #E5E5E5">
-<span aria-hidden="true" style="width: 18px; flex-shrink: 0; color: #A3302A">♦</span>
-<div style="min-width: 0"><p style="margin: 0"><strong style="font-weight: 600">Edgefinder</strong>. A scanner for mispriced Kalshi contracts. It strips the vig from sportsbook odds, builds a sharp-weighted consensus price, and logs closing-line value on every signal.</p><p style="margin: 4px 0 0; font-size: 16px; color: #4A4A4A">Python, SQLite, The Odds API, polling every 10 minutes</p></div>
-</div>
-<div style="display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid #E5E5E5">
-<span aria-hidden="true" style="width: 18px; flex-shrink: 0">♣</span>
-<div style="min-width: 0"><p style="margin: 0"><strong style="font-weight: 600">ERCOT power market dashboard</strong>. An interactive look at a year of the Texas grid: how weather drives demand, how demand drives wholesale price, and why power prices are so right-skewed.</p><p style="margin: 4px 0 0; font-size: 16px; color: #4A4A4A"><a href="https://colinwhetstone.github.io/ercot-dashboard/">Live dashboard</a> · <a href="https://github.com/ColinWhetstone/ercot-dashboard">Code</a></p></div>
-</div>
-<div style="display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid #E5E5E5; border-bottom: 1px solid #E5E5E5">
-<span aria-hidden="true" style="width: 18px; flex-shrink: 0">♣</span>
-<div style="min-width: 0"><p style="margin: 0"><strong style="font-weight: 600">Cobalt and ethane</strong>. Two University Commodity Challenge theses with team Bobcat Trading Co.: a cobalt short built on the DRC's control of supply, and "Capped at the Source," on why U.S. supply caps the ethane frac spread.</p></div>
-</div>
-</div>
-</section>
-
-<section id="philosophy" style="margin-bottom: 72px">
-<h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4A4A">Philosophy</h2>
-<p style="margin: 0 0 20px; font-size: 17px; color: #4A4A4A">Questions I keep coming back to. Essays on them are coming to Substack.</p>
-<ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 14px">
-<li>Is appeal to nature actually a fallacy?</li>
-<li>Does Europe need creative destruction, a controlled burn of the rules that slow its growth?</li>
-<li>What happens to the economics of work when people and computers start to merge?</li>
-<li>Mandelbrot showed prices jump in ways the bell curve calls nearly impossible. How much of risk management is built on the wrong distribution?</li>
-</ol>
-</section>
-
-<section id="books" style="margin-bottom: 72px">
-<h2 style="margin: 0 0 20px; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4A4A">Books</h2>
-<p style="margin: 0 0 8px; font-size: 16px; color: #4A4A4A">Reading now</p>
-<ul style="margin: 0 0 28px; padding-left: 22px; display: flex; flex-direction: column; gap: 8px">
-<li><em>Common Cents: Success and Tragedies of American Money</em>, Christopher Guzelian. Written by one of my favorite professors at Texas State.</li>
-<li><em>Mathematics in Western Culture</em>, Morris Kline</li>
-<li><em>On Heroes, Hero-Worship, and the Heroic in History</em>, Thomas Carlyle</li>
-</ul>
-<p style="margin: 0 0 8px; font-size: 16px; color: #4A4A4A">Read</p>
-<ul style="margin: 0; padding-left: 22px">
-<li><em>The (Mis)behavior of Markets</em>, Benoit Mandelbrot and Richard L. Hudson</li>
-</ul>
-</section>
-
-<section id="contact">
-<h2 style="margin: 0 0 20px; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4A4A">Contact</h2>
-<p style="margin: 0 0 12px">Open to summer 2027 internships and full-time roles after May 2027. Email is the best way to reach me.</p>
-<p style="margin: 0"><a href="mailto:colinwhetstone4@gmail.com">colinwhetstone4@gmail.com</a> · <a href="mailto:ygv7@txstate.edu">ygv7@txstate.edu</a> · <a href="https://www.linkedin.com/in/colin-whetstone">LinkedIn</a> · <a href="https://github.com/ColinWhetstone">GitHub</a> · Substack, soon</p>
-</section>
-
-<footer style="margin-top: 80px; padding-top: 20px; border-top: 1px solid #E5E5E5; font-size: 15px; color: #4A4A4A">San Marcos, Texas. Updated December 2026.</footer>
-</div>
-</div>
-<script>
-(function () {
-  var SLIDES = [{"who": "Gukesh vs Sindarov", "event": "World Championship, Geneva 2026", "side": "Black", "san": "33...Qe2+!!", "note": "On his 21st birthday, Sindarov gives up his queen. Gukesh resigned on the spot, and Sindarov took the title two days later.", "before": "1k2r3/1p1brpR1/p2pq3/2p4p/2P2b1P/1PPB1P2/P1K2BQ1/7R", "after": "1k2r3/1p1brpR1/p2p4/2p4p/2P2b1P/1PPB1P2/P1K1qBQ1/7R", "frm": "e6", "to": "e2"}, {"who": "Carlsen vs Karjakin", "event": "World Championship tiebreak, New York 2016", "side": "White", "san": "50.Qh6+!!", "note": "Carlsen keeps his title with a queen sacrifice. Kxh6 runs into Rh8#, and gxh6 runs into Rxf7#.", "before": "2R5/4bppk/1p1p4/5R1P/4PQ2/5P2/r4q1P/7K", "after": "2R5/4bppk/1p1p3Q/5R1P/4P3/5P2/r4q1P/7K", "frm": "f4", "to": "h6"}, {"who": "Carlsen vs Ernst", "event": "Corus Group C, Wijk aan Zee 2004", "side": "White", "san": "18.Ng6!", "note": "A 13-year-old Carlsen throws a knight at the king. Eleven moves later it ends in mate.", "before": "3r1rk1/pp2bpp1/4pn1p/q1p1N2P/3P1B2/8/PPP1QPP1/1K1R3R", "after": "3r1rk1/pp2bpp1/4pnNp/q1p4P/3P1B2/8/PPP1QPP1/1K1R3R", "frm": "e5", "to": "g6"}, {"who": "Kasparov vs Topalov", "event": "Hoogovens, Wijk aan Zee 1999", "side": "White", "san": "24.Rxd4!!", "note": "The rook sacrifice that starts Kasparov's Immortal, a king hunt across the whole board.", "before": "b2r3r/k4p1p/p2q1np1/NppP4/3p1Q2/P4PPB/1PP4P/1K1RR3", "after": "b2r3r/k4p1p/p2q1np1/NppP4/3R1Q2/P4PPB/1PP4P/1K2R3", "frm": "d1", "to": "d4"}, {"who": "Byrne vs Fischer", "event": "Rosenwald Memorial, New York 1956", "side": "Black", "san": "17...Be6!!", "note": "The Game of the Century. Fischer, 13, leaves his queen hanging and wins with the pieces he gets back.", "before": "r3r1k1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3R1K1R", "after": "r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/3R1K1R", "frm": "g4", "to": "e6"}];
-  var G = { K: '\u2654', Q: '\u2655', R: '\u2656', B: '\u2657', N: '\u2658', P: '\u2659', k: '\u265A', q: '\u265B', r: '\u265C', b: '\u265D', n: '\u265E', p: '\u265F' };
-  var idx = 0, played = false;
-  var $ = function (id) { return document.getElementById(id); };
-  function render() {
-    var s = SLIDES[idx], fen = played ? s.after : s.before, html = '';
-    fen.split('/').forEach(function (row, ri) {
-      var f = 0, r = 8 - ri;
-      for (var i = 0; i < row.length; i++) {
-        var ch = row[i], n = /[1-8]/.test(ch) ? Number(ch) : 1;
-        for (var k = 0; k < n; k++) {
-          var name = 'abcdefgh'[f] + r, dark = (f + r) % 2 === 1;
-          var hl = played && (name === s.frm || name === s.to);
-          var bg = hl ? (dark ? '#C7B56A' : '#E8DC9C') : (dark ? '#BDB6A8' : '#F4F2EC');
-          var piece = /[1-8]/.test(ch) ? '' : (G[ch] || '');
-          html += '<div class="sq" style="background:' + bg + '">' + piece + '</div>';
-          f++;
-        }
-      }
-    });
-    $('board').innerHTML = html;
-    $('board').setAttribute('aria-label', 'Chess position from ' + s.who + ', ' + s.event + (played ? ', after ' + s.san : ', ' + s.side + ' to move'));
-    $('cw-who').textContent = s.who;
-    $('cw-event').textContent = s.event;
-    $('cw-side').textContent = s.side + ' to move.';
-    $('cw-side').style.display = played ? 'none' : 'block';
-    $('cw-note').style.display = played ? 'block' : 'none';
-    $('cw-san').textContent = s.san;
-    $('cw-notetext').textContent = s.note;
-    $('cw-toggle').textContent = played ? 'Reset' : 'Play the move';
-    $('cw-count').textContent = (idx + 1) + ' / ' + SLIDES.length;
-  }
-  $('cw-toggle').addEventListener('click', function () { played = !played; render(); });
-  $('cw-prev').addEventListener('click', function () { idx = (idx - 1 + SLIDES.length) % SLIDES.length; played = false; render(); });
-  $('cw-next').addEventListener('click', function () { idx = (idx + 1) % SLIDES.length; played = false; render(); });
-  render();
-})();
-</script>
-</body>
-</html>
+<div style="min-width: 0"><p style="margin: 0"><strong style="font-weight: 600">How does an investment motive affect sports card buying? Evidence from a Texas card
